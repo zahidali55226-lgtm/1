@@ -80,7 +80,16 @@
     <main class="shop-container" id="main-shop">
         
         <div class="main-content">
-            <h2 class="section-title" style="text-align: left;">Trending T-Shirts</h2>
+            <div class="store-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                <h2 class="section-title" style="margin-bottom: 0; text-align: left;">Explore Store</h2>
+                <div class="filter-chips" id="filter-container">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="t-shirt">T-Shirts</button>
+                    <button class="filter-btn" data-category="bag">Bags</button>
+                    <button class="filter-btn" data-category="shoes">Shoes</button>
+                </div>
+            </div>
+            
             <div class="product-grid" id="product-grid">
                 <!-- Products will be injected here dynamically by app.js from data.js -->
             </div>
@@ -101,6 +110,15 @@
                     <div class="form-group">
                         <label for="new-price">Retail Price (₹)</label>
                         <input type="number" id="new-price" placeholder="E.g. 599" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-category">Category</label>
+                        <select id="new-category" required style="padding: 1rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; font-family: inherit; font-size: 1rem; color: white;">
+                            <option value="t-shirt" style="color: black;">T-Shirt</option>
+                            <option value="bag" style="color: black;">Bag</option>
+                            <option value="shoes" style="color: black;">Shoes</option>
+                            <option value="other" style="color: black;">Other</option>
+                        </select>
                     </div>
                     <div class="form-group">
                         <label>Product Imagery</label>

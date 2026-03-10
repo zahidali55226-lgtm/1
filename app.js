@@ -55,6 +55,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Handle Filters
+    const filterContainer = document.getElementById('filter-container');
+    if (filterContainer) {
+        const filterBtns = filterContainer.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                const clickedBtn = e.target;
+                clickedBtn.classList.add('active');
+                
+                const category = clickedBtn.getAttribute('data-category');
+                
+                if (category === 'all') {
+                    renderProducts(currentProducts);
+                } else {
+                    const filtered = currentProducts.filter(p => p.category === category);
+                    renderProducts(filtered);
+                }
+            });
+        });
+    }
+
     function handlePurchase(productName) {
         cartItems++;
         cartCount.textContent = cartItems;
@@ -173,6 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     id: Date.now(), // Generate a unique ID
                     name: document.getElementById('new-name').value,
                     price: parseInt(document.getElementById('new-price').value),
+                    category: document.getElementById('new-category') ? document.getElementById('new-category').value : 'other',
                     image: event.target.result, // base64 image data
                     description: document.getElementById('new-desc').value,
                 };
